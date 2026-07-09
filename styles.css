@@ -1924,6 +1924,10 @@ section {
     align-items: center;
   }
 
+  .stat-item {
+    text-align: center;
+  }
+
   .skills-grid {
     grid-template-columns: 1fr;
   }
