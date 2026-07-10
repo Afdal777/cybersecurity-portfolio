@@ -548,6 +548,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalHighlights = document.getElementById('modal-highlights');
   const modalTech = document.getElementById('modal-tech');
   const modalHighlightsSection = document.getElementById('modal-highlights-section');
+  const modalGithubSection = document.getElementById('modal-github-section');
+  const modalGithub = document.getElementById('modal-github');
 
   function openModal(card) {
     // Get data from the clicked card
@@ -558,6 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     const highlightsContainer = card.querySelector('.project-highlights');
     const techContainer = card.querySelector('.project-tech');
+    const githubUrl = card.getAttribute('data-github');
 
     // Populate the modal
     modalImage.setAttribute('src', imageSrc);
@@ -574,6 +577,13 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (techContainer) {
       modalTech.innerHTML = techContainer.innerHTML;
+    }
+
+    if (githubUrl) {
+      modalGithub.setAttribute('href', githubUrl);
+      modalGithubSection.style.display = 'block';
+    } else {
+      modalGithubSection.style.display = 'none';
     }
 
     // Show modal
